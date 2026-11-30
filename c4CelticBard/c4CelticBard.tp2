@@ -19,7 +19,7 @@ END
 
 LANGUAGE 	~Simplified Chinese~
 					~schinese~
-					~c4CelticBard/lang/schinese/prompts/prompts-%WEIDU_OS%.tra~
+					~c4CelticBard/lang/schinese/prompts.tra~
 					~c4CelticBard/lang/schinese/setup.tra~ 
 					// ~c4CelticBard/lang/schinese/game.tra~
 
