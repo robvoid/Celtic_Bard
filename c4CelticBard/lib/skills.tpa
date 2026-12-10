@@ -13,11 +13,10 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 	END
 
 	////// 高等战歌
-	LAF CREATE_EFFECT INT_VAR opcode=187 parameter1=0 STR_VAR name=c4cbaen0 variable=~c4CelticBard_Enhanced_Song~ END
-	LAF CREATE_EFFECT INT_VAR opcode=187 parameter1=1 STR_VAR name=c4cbaen1 variable=~c4CelticBard_Enhanced_Song~ END
-
+	// 「拿到高等战歌时终止正在唱的心灵颂唱」由 M_C4CB.lua 的 C4CBHLS（402）处理，
+	// 不再用 c4cbaen1 这类变量标记（旧做法每唱一次都会挂一条永久 177 在角色身上）。
 	COPY_EXISTING c4cbax0_.spl override
-		LPF CLONE_EFFECT INT_VAR match_opcode=251 opcode=177 parameter2=2 STR_VAR resource=c4cbaen1 END
+		LPF ADD_SPELL_EFFECT INT_VAR opcode=402 target=2 timing=0 duration=0 STR_VAR resource=~C4CBHLS~ END
 		WRITE_ASCII 0x3a c4cbaxb (8)
 		SAY NAME1 @2111
 		SAY UNIDENTIFIED_DESC @2112
@@ -37,6 +36,7 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 		BEGIN
 			SET $immu(~%SOURCE_RES%~) =1
 		END
+		BUT_ONLY_IF_IT_CHANGES
 
 	ACTION_FOR_EACH identifier IN 
 		CLERIC_HOLY_WORD
@@ -182,24 +182,16 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 			OUTER_SET end_strref=name_strref+3	
 			OUTER_SET hla_desc_strref=name_strref+4
 			
-			// 基础标记
-			LAF CREATE_EMPTY_SPELL STR_VAR name=~c4cbs%type%x~ END
-			COPY_EXISTING ~c4cbs%type%x.spl~ override
-				LPF ADD_SPELL_EFFECT INT_VAR opcode=177 target=1 timing=9 parameter2=2 STR_VAR resource=~c4cbs%type%x~ END
-
-			LAF CREATE_EFFECT INT_VAR opcode=187 target=1 timing=9 parameter1=1 STR_VAR name=~c4cbs%type%x~ variable=~c4CelticBard_SpecialSong_%type%~ END
-			
+			// 档位标记：低级版选择器由 CLAB 的 GA_C4CBS?X_ 直接发放；
+			// 已升级到 HLA 版时由下面的 402 把 SpecialSong_? 记成 2，其余情况按低级版处理。
 			// 高阶表技能
 			ACTION_IF ~%isHLA%~ STR_EQ y BEGIN
-				// 状态标记
-				LAF CREATE_EFFECT INT_VAR opcode=187 target=1 timing=9 parameter1=2 STR_VAR name=~c4cbs%type%y~ variable=~c4CelticBard_SpecialSong_%type%~ END
-			
 				COPY ~%mod_root%/spl/base/c4cbs0.spl~ ~override/c4cbs%type%y.spl~
 					WRITE_ASCIIE 0x3a ~c4cbs%type%%isHLA%b~
 					LPF ALTER_SPELL_HEADER STR_VAR icon=~c4cbs%type%%isHLA%b~ END
 					LPF ALTER_EFFECT INT_VAR match_opcode=172 STR_VAR resource=~c4cbs%type%x_~ END
 					LPF ALTER_EFFECT INT_VAR match_opcode=171 STR_VAR resource=~c4cbs%type%y_~ END
-					LPF CLONE_EFFECT INT_VAR match_opcode=215 opcode=177 target=1 timing=9 parameter2=2 STR_VAR resource=~c4cbs%type%y~ END
+					LPF ADD_SPELL_EFFECT INT_VAR opcode=402 target=2 timing=0 duration=0 parameter1=tra_type STR_VAR resource=~C4CBUPG~ END
 					WRITE_LONG 8 RESOLVE_STR_REF ((AT name_strref))
 					WRITE_LONG 0x50 RESOLVE_STR_REF ((AT hla_desc_strref))
 			END
@@ -210,9 +202,7 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 				LPF ADD_SPELL_EFFECT INT_VAR opcode=172 target=2 timing=9 parameter2=2 STR_VAR resource=~c4cbs%type%%isHLA%_.spl~ END
 				LPF ADD_SPELL_EFFECT INT_VAR opcode=171 target=2 timing=9 parameter2=2 STR_VAR resource=~c4cbs%type%%isHLA%_.spl~ END
 
-			// 切换
-			LAF CREATE_EFFECT INT_VAR opcode=187 parameter1=0 STR_VAR name=c4cbspe0 variable=~c4CelticBard_Special~ END
-			LAF CREATE_EFFECT INT_VAR opcode=187 parameter1=1 STR_VAR name=c4cbspe1 variable=~c4CelticBard_Special~ END
+			// 切换（Special 标记由 M_C4CB.lua 的 C4CBSPE / C4CBWEA 直接写局部变量）
 			
 			COPY ~%mod_root%/spl/base/c4cbs00_.spl~ ~override/c4cbs%type%%isHLA%_.spl~
 				WRITE_LONG 8 RESOLVE_STR_REF ((AT name_strref))
@@ -221,8 +211,8 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 				LPF ALTER_SPELL_HEADER STR_VAR icon=~c4cbs%type%%isHLA%b~ END
 				// 防中途切换
 				LPF CLONE_EFFECT INT_VAR match_opcode=251 opcode=146 timing=1 STR_VAR resource=c4cbs000 insert=last END
-				//疲劳
-				LPF CLONE_EFFECT INT_VAR match_opcode=251 opcode=177 timing=1 parameter2=2 STR_VAR resource=~c4cbspe1~ END
+				// 标记"正在唱心灵颂唱"（交给 Lua 写局部变量，不再挂永久 177）
+				LPF ADD_SPELL_EFFECT INT_VAR opcode=402 target=2 timing=0 duration=0 STR_VAR resource=~C4CBSPE~ END
 				LPF CLONE_EFFECT INT_VAR match_opcode=251 opcode=146 timing=4 parameter2=2 STR_VAR resource=~c4cbwekx~ END
 				LPF CLONE_EFFECT INT_VAR match_opcode=251 opcode=146 timing=4 parameter2=2 STR_VAR resource=~c4cbweky~ END
 				// 移除和免疫敏捷思维效果
@@ -355,12 +345,11 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 	END
 			
 	//// 疲劳状态
-	LAF CREATE_EFFECT INT_VAR opcode=187 parameter1=0 STR_VAR name=c4cbwek0 variable=~c4CelticBard_Weak~ END
-	LAF CREATE_EFFECT INT_VAR opcode=187 parameter1=1 STR_VAR name=c4cbwek1 variable=~c4CelticBard_Weak~ END
+	// Weak 标记由 M_C4CB.lua 的 C4CBWEA / C4CBFAT 直接写局部变量
 
 	COPY_EXISTING c4cbwekx.spl override c4cbweky.spl override
 		LPF CLONE_EFFECT INT_VAR match_opcode=142 opcode=321 STR_VAR resource=~c4cbs000~ END
-		LPF CLONE_EFFECT INT_VAR match_opcode=142 opcode=177 timing=1 parameter2=2 STR_VAR resource=~c4cbspe0~ END
+		LPF ADD_SPELL_EFFECT INT_VAR opcode=402 target=2 timing=0 duration=0 STR_VAR resource=~C4CBWEA~ END
 		PATCH_IF ~%SOURCE_RES%~ STR_EQ ~c4cbwekx~ BEGIN
 			LPF CLONE_EFFECT INT_VAR match_opcode=142 opcode=321 parameter2=0 STR_VAR resource=c4cbweky END
 			LPF CLONE_EFFECT INT_VAR match_opcode=142 opcode=206 parameter2=0 STR_VAR resource=c4cbweky END
@@ -372,7 +361,6 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 			LPF CLONE_EFFECT INT_VAR match_opcode=142 opcode=321 parameter2=0 STR_VAR resource=~%special_song%~ END
 			LPF CLONE_EFFECT INT_VAR match_opcode=142 opcode=206 parameter1= RESOLVE_STR_REF (@3002) parameter2=0 STR_VAR resource=~%special_song%~ insert=last END
 		END
-		LPF CLONE_EFFECT INT_VAR match_opcode=142 opcode=177 timing=1 parameter2=2 STR_VAR resource=c4cbwek1 END
 		LPF CLONE_EFFECT INT_VAR match_opcode=142 opcode=139 timing=1 parameter1= RESOLVE_STR_REF (@3000) END
 		// LPF CLONE_EFFECT INT_VAR match_opcode=142 opcode=139 timing=4 parameter1= RESOLVE_STR_REF (@3001) END
 		LPF CLONE_EFFECT INT_VAR match_opcode=142 opcode=146 timing=4 parameter2=2 STR_VAR resource=~c4cbwek0~ insert=last END
@@ -386,7 +374,6 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 		LPF ADD_SPELL_EFFECT INT_VAR opcode=321 target=2 STR_VAR resource=c4cbweky END
 		LPF ADD_SPELL_EFFECT INT_VAR opcode=321 target=2 STR_VAR resource=c4cbs000 END
 		LPF ADD_SPELL_EFFECT INT_VAR opcode=139 target=2 parameter1= RESOLVE_STR_REF (@3001) END
-		LPF ADD_SPELL_EFFECT INT_VAR opcode=177 target=2 parameter2=2 STR_VAR resource=c4cbaen0 END
-		LPF ADD_SPELL_EFFECT INT_VAR opcode=177 target=2 parameter2=2 STR_VAR resource=c4cbwek0 END
+		LPF ADD_SPELL_EFFECT INT_VAR opcode=402 target=2 timing=0 duration=0 STR_VAR resource=~C4CBFAT~ END
 
 END

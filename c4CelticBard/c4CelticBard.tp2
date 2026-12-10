@@ -1,7 +1,7 @@
 BACKUP ~_c4mods_external/c4CelticBard/backup~
 AUTHOR  ~c4demon@gmail.com~
 
-VERSION ~v4.1~
+VERSION ~v5.0~
 AUTO_EVAL_STRINGS
 
 README ~c4CelticBard/lang/%LANGUAGE%/readme.pdf~
@@ -26,6 +26,7 @@ LANGUAGE 	~Simplified Chinese~
 BEGIN @0
 DESIGNATED 1
 REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet~ @-10000
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~M___EEex.lua~ @-20000
 
-OUTER_SET c4CelticBardVer=410
+OUTER_SET c4CelticBardVer=500
 LAF run STR_VAR file=install_kits file_loc=components END
