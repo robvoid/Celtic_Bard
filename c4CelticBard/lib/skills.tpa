@@ -83,6 +83,8 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 		
 	//// 余音绕梁
 	COPY_EXISTING c4cbax0_.spl ~override/c4cbay0_.spl~
+		// 251 的 resource 必须显式改成本体，否则复制出来的还是「换成 c4cbax0」
+		LPF ALTER_EFFECT INT_VAR match_opcode=251 STR_VAR resource=~c4cbay0~ END
 		WRITE_ASCII 0x3a c4cbayb (8)
 		SAY NAME1 @2113
 		SAY UNIDENTIFIED_DESC @2114
@@ -373,6 +375,15 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 		LPF ADD_SPELL_EFFECT INT_VAR opcode=321 target=2 STR_VAR resource=c4cbwekx END
 		LPF ADD_SPELL_EFFECT INT_VAR opcode=321 target=2 STR_VAR resource=c4cbweky END
 		LPF ADD_SPELL_EFFECT INT_VAR opcode=321 target=2 STR_VAR resource=c4cbs000 END
+		// 歌唱到一半就休息时，选择器挂着的延迟疲劳（146 timing=4 -> wekx/weky）还在排队，
+		// 醒来才发作。这里按「施放它的选择器法术名」再清一遍，与上面按资源名清的那几条
+		// 一起覆盖 321 的两种读法（按 EFF 的 resource 字段 / 按施放来源法术）。
+		PATCH_FOR_EACH special_song IN
+			c4cbsax_ c4cbsbx_ c4cbscx_
+			c4cbsay_ c4cbsby_ c4cbscy_
+		BEGIN
+			LPF ADD_SPELL_EFFECT INT_VAR opcode=321 target=2 STR_VAR resource=~%special_song%~ END
+		END
 		LPF ADD_SPELL_EFFECT INT_VAR opcode=139 target=2 parameter1= RESOLVE_STR_REF (@3001) END
 		LPF ADD_SPELL_EFFECT INT_VAR opcode=402 target=2 timing=0 duration=0 STR_VAR resource=~C4CBFAT~ END
 

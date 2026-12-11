@@ -30,6 +30,9 @@ local SONG_VAR = {
 }
 local SPECIAL = "c4CelticBard_Special"   -- 1 = 正在唱心灵颂唱
 local WEAK = "c4CelticBard_Weak"         -- 1 = 疲劳中
+-- v4.1 的旧效果只清一次。每次读档/换图都清的话，唱完存档再读档就能把排队的
+-- 疲劳效果一起清掉，等于免费省掉疲劳（切换地图同理）。
+local PURGED = "c4CelticBard_Purged"
 
 -- 戒指档位（opcode 143 写 RING_LEFT = SLOTS.IDS 7）
 local RING_LEVELS = { 1, 8, 16, 24, 32 }
@@ -125,7 +128,8 @@ local function SyncSong(sp, entry)
 end
 
 -- v4.1 留下的"永久 177 → 187 写变量"效果：每 tick 重写同一个局部变量，
--- 会把新版 Lua 写的值冲掉（例如 SpecialSong_? 一直被打回 1）。读档时清一次。
+-- 会把新版 Lua 写的值冲掉（例如 SpecialSong_? 一直被打回 1）。
+-- 只在第一次读档时清（PURGED 标记），之后不再清。
 -- 注意不要动 c4cbwek0：它同时是"疲劳自然结束"的延迟 146 资源名。
 local LEGACY_VAR_EFFECTS = {
 	"c4cbsax", "c4cbsbx", "c4cbscx",
@@ -135,8 +139,20 @@ local LEGACY_VAR_EFFECTS = {
 	"c4cbwek1",
 }
 
+-- 同一批旧写入者再按「施放它的法术名」清一遍：321 的 resource 是按 EFF 名还是按
+-- 施法来源匹配，IESDP 的措辞两种读法都成立，两套一起发，命中哪套都能清掉。
+-- 不含 c4cbwek0（延迟疲劳结束的资源名）与 c4cbwekx/y（清掉会让疲劳不再自然结束）。
+-- 按选择器法术名清掉 171 时，后面的 SyncSong 会立刻补发回来。
+local LEGACY_VAR_SPELLS = {
+	"c4cbsax_", "c4cbsbx_", "c4cbscx_",
+	"c4cbsay_", "c4cbsby_", "c4cbscy_",
+}
+
 local function PurgeLegacy(sp)
 	for _, res in ipairs(LEGACY_VAR_EFFECTS) do
+		ApplyRes(sp, 321, res)
+	end
+	for _, res in ipairs(LEGACY_VAR_SPELLS) do
 		ApplyRes(sp, 321, res)
 	end
 end
@@ -146,7 +162,10 @@ local function Sync(sp)
 	busy = true
 
 	local ok, err = pcall(function()
-		PurgeLegacy(sp)
+		if GetInt(sp, PURGED) ~= 1 then
+			PurgeLegacy(sp)
+			SetInt(sp, PURGED, 1)
+		end
 
 		-- 戒指：档位由等级决定；用"武器选择器还在不在"判断发过没有（不再看装备位，
 		-- 避免把玩家放进左戒位的戒指顶掉）
@@ -196,6 +215,8 @@ end
 function C4CBFAT(op402, sprite)
 	if not sprite then return end
 	SetInt(sprite, WEAK, 0)
+	-- 休息走的就是这条路：歌唱到一半被休息打断，颂唱标记也要一起清
+	SetInt(sprite, SPECIAL, 0)
 	if IsBard(sprite) then
 		for _, entry in ipairs(SONG_VAR) do
 			SyncSong(sprite, entry)
@@ -229,11 +250,14 @@ end
 -- 升级/HLA 路径已由 CLAB（GA_/AP_）与 402 覆盖，漏掉的由读档对账补。
 
 -- 休息（hook 在 CGameSprite::Rest() 之后）：清除疲劳
+-- Weak==1：疲劳中；Special==1：歌唱到一半，延迟的疲劳还在排队（醒来才发作）——
+-- 这两种情况都要 cast wek0 收尾（它清延迟疲劳 + 解除封印 + 402 补回选择器）。
 if EEex_Sprite_AddQuickListCountsResetListener then
 	pcall(EEex_Sprite_AddQuickListCountsResetListener, function(sprite)
 		for i = 0, 5 do
 			local member = EEex_Sprite_GetInPortrait(i)
-			if member and IsBard(member) and GetInt(member, WEAK) == 1 then
+			if member and IsBard(member)
+				and (GetInt(member, WEAK) == 1 or GetInt(member, SPECIAL) == 1) then
 				Dbg("rest clears fatigue")
 				Cast(member, "c4cbwek0")
 			end

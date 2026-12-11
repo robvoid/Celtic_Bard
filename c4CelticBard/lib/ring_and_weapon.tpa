@@ -1,5 +1,13 @@
 DEFINE_ACTION_FUNCTION ring_and_weapon BEGIN
 
+	// 「非凯尔特诗人装备音波武器」的惩罚法术：提示与致死伤害只写一次，
+	// 每把武器各自的销毁（112）在下面循环里逐条追加。
+	// 旧写法把 CREATE_EMPTY_SPELL 放在 i/type 双层循环里，15 轮重建后只剩最后一把。
+	LAF CREATE_EMPTY_SPELL STR_VAR name=~c4cb!kit~ END
+	COPY_EXISTING ~c4cb!kit.spl~ override
+		LPF ADD_SPELL_EFFECT INT_VAR opcode=139 target=2 timing=1 parameter1= RESOLVE_STR_REF (@4000) END
+		LPF ADD_SPELL_EFFECT INT_VAR opcode=12 target=2 timing=1 parameter1=9999 parameter2=268435456 END
+
 	OUTER_FOR (i=1;i<6;++i) BEGIN
 		// 按等级添加戒指和技能
 		COPY ~%mod_root%/spl/base/c4cbrin0.spl~ ~override/c4cbrin%i%.spl~
@@ -80,11 +88,8 @@ DEFINE_ACTION_FUNCTION ring_and_weapon BEGIN
 				
 				LPF CLONE_EFFECT INT_VAR match_opcode=1 opcode=146 parameter1=0 parameter2=1 STR_VAR resource=~c4cb!kit~ END
 
-			// 武器其他职业不可用
-			LAF CREATE_EMPTY_SPELL STR_VAR name=~c4cb!kit~ END
+			// 武器其他职业不可用（只在惩罚法术里追加「销毁这一把」）
 			COPY_EXISTING ~c4cb!kit.spl~ override
-				LPF ADD_SPELL_EFFECT INT_VAR opcode=139 target=2 timing=1 parameter1= RESOLVE_STR_REF (@4000) END
-				LPF ADD_SPELL_EFFECT INT_VAR opcode=12 target=2 timing=1 parameter1=9999 parameter2=268435456 END
 				LPF ADD_SPELL_EFFECT INT_VAR opcode=112 target=2 timing=1 parameter1=0 parameter2=0 STR_VAR resource=~c4cbsw%i%%type%~ END
 
 		END
