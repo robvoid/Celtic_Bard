@@ -1,13 +1,13 @@
 
 DEFINE_ACTION_FUNCTION install_kits BEGIN
 
-	/* copy£¨Ö»×°×îÖÕ²úÎï£ºbase/ ÀïµÄÄ£°åÖ»ÔÚ°²×°ÆÚ¶ÁÈ¡£¬²»×÷Îª×ÊÔ´½ø override£© */
+	/* copyï¼ˆåªè£…æœ€ç»ˆäº§ç‰©ï¼šbase/ é‡Œçš„æ¨¡æ¿åªåœ¨å®‰è£…æœŸè¯»å–ï¼Œä¸ä½œä¸ºèµ„æºè¿› overrideï¼‰ */
 	COPY ~%mod_root%/2da/*.2da~					override
 	COPY ~%mod_root%/bam/*.bam~					override
 	COPY ~%mod_root%/itm/*.itm~					override
 	COPY ~%mod_root%/spl/*.spl~					override
 
-	/* EEex ÊÂ¼şÇı¶¯Âß¼­£¨È¡´ú¹Û²ìÕßÄñ£© */
+	/* EEex äº‹ä»¶é©±åŠ¨é€»è¾‘ï¼ˆå–ä»£è§‚å¯Ÿè€…é¸Ÿï¼‰ */
 	COPY ~%mod_root%/lua/M_C4CB.lua~				override
 	
 	// version mark
@@ -16,10 +16,10 @@ DEFINE_ACTION_FUNCTION install_kits BEGIN
 	// addkit
 	LAF run STR_VAR file=add_kits file_loc=lib tra=game END
 
-	/* ¸èÇúºÍ¼¼ÄÜ */
+	/* æ­Œæ›²å’ŒæŠ€èƒ½ */
 	LAF run STR_VAR file=skills file_loc=lib tra=game END
 
-	/* ½äÖ¸¼°ÎäÆ÷ */
+	/* æˆ’æŒ‡åŠæ­¦å™¨ */
 	LAF run STR_VAR file=ring_and_weapon file_loc=lib tra=game END
 
 

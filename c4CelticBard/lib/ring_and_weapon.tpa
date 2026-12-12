@@ -1,15 +1,15 @@
 DEFINE_ACTION_FUNCTION ring_and_weapon BEGIN
 
-	// ���ǿ�����ʫ��װ�������������ĳͷ���������ʾ�������˺�ֻдһ�Σ�
-	// ÿ���������Ե����٣�112��������ѭ��������׷�ӡ�
-	// ��д���� CREATE_EMPTY_SPELL ���� i/type ˫��ѭ���15 ���ؽ���ֻʣ���һ�ѡ�
+	// 「非凯尔特诗人装备音波武器」的惩罚法术：提示与致死伤害只写一次，
+	// 每把武器各自的销毁（112）在下面循环里逐条追加。
+	// 旧写法把 CREATE_EMPTY_SPELL 放在 i/type 双层循环里，15 轮重建后只剩最后一把。
 	LAF CREATE_EMPTY_SPELL STR_VAR name=~c4cb!kit~ END
 	COPY_EXISTING ~c4cb!kit.spl~ override
 		LPF ADD_SPELL_EFFECT INT_VAR opcode=139 target=2 timing=1 parameter1= RESOLVE_STR_REF (@4000) END
 		LPF ADD_SPELL_EFFECT INT_VAR opcode=12 target=2 timing=1 parameter1=9999 parameter2=268435456 END
 
 	OUTER_FOR (i=1;i<6;++i) BEGIN
-		// ���ȼ����ӽ�ָ�ͼ���
+		// 按等级添加戒指和技能
 		COPY ~%mod_root%/spl/base/c4cbrin0.spl~ ~override/c4cbrin%i%.spl~
 			LPF ALTER_EFFECT STR_VAR resource=~c4cbrin%i%~ END
 			FOR (j=1;j<6;++j) BEGIN
@@ -17,7 +17,7 @@ DEFINE_ACTION_FUNCTION ring_and_weapon BEGIN
 			END
 			LPF CLONE_EFFECT INT_VAR match_opcode=143 opcode=171 parameter1=0 STR_VAR resource=~c4cbcsw%i%~ END
 
-		// ��ָ
+		// 戒指
 		COPY ~%mod_root%/itm/base/c4cbrin0.itm~ ~override/c4cbrin%i%.itm~
 			PATCH_FOR_EACH match_opcode IN 0 325 BEGIN
 				LPF ALTER_EFFECT INT_VAR match_opcode parameter1=i END
@@ -29,7 +29,7 @@ DEFINE_ACTION_FUNCTION ring_and_weapon BEGIN
 			WRITE_LONG 0x50 RESOLVE_STR_REF ((AT "%desc%"))
 			WRITE_LONG 0x54 RESOLVE_STR_REF ((AT "%desc%"))
 			
-		// ����ѡ���б�
+		// 武器选择列表
 		COPY ~%mod_root%/spl/base/c4cbcsw0.spl~ ~override/c4cbcsw%i%.spl~
 			WRITE_ASCII 0x3a c4cbcswb
 			LPF ALTER_SPELL_HEADER STR_VAR icon=c4cbcswb END
@@ -44,7 +44,7 @@ DEFINE_ACTION_FUNCTION ring_and_weapon BEGIN
 			SET_2DA_ENTRY_LATER weapon 2 1 ~C4CBSW%i%C~
 			SET_2DA_ENTRIES_NOW weapon 3
 			
-		// ����	
+		// 武器	
 		ACTION_FOR_EACH type IN a b c BEGIN
 		
 			OUTER_SET tra_type = (~%type%~ STR_EQ a) ? 1 : (~%type%~ STR_EQ b) ? 2 : 3
@@ -88,7 +88,7 @@ DEFINE_ACTION_FUNCTION ring_and_weapon BEGIN
 				
 				LPF CLONE_EFFECT INT_VAR match_opcode=1 opcode=146 parameter1=0 parameter2=1 STR_VAR resource=~c4cb!kit~ END
 
-			// ��������ְҵ�����ã�ֻ�ڳͷ�������׷�ӡ�������һ�ѡ���
+			// 武器其他职业不可用（只在惩罚法术里追加「销毁这一把」）
 			COPY_EXISTING ~c4cb!kit.spl~ override
 				LPF ADD_SPELL_EFFECT INT_VAR opcode=112 target=2 timing=1 parameter1=0 parameter2=0 STR_VAR resource=~c4cbsw%i%%type%~ END
 

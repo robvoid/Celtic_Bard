@@ -1,20 +1,20 @@
 DEFINE_ACTION_FUNCTION skills BEGIN
 
-	//// »ù´¡¸èÇú
+	//// åŸºç¡€æ­Œæ›²
 	COPY_EXISTING c4cba0_.spl override
 		
 	COPY_EXISTING c4cba0.spl override
 		LPF ALTER_SPELL_HEADER INT_VAR projectile=c4cb60ft END
 
-	// ÖÎÁÆ
+	// æ²»ç–—
 	OUTER_FOR (i=1;i<4;++i) BEGIN
 		COPY_EXISTING c4cbab1.spl ~override/c4cbab%i%.spl~
 			LPF ALTER_EFFECT INT_VAR match_opcode=17 parameter1=i*4 END
 	END
 
-	////// ¸ßµÈÕ½¸è
-	// ¡¸ÄÃµ½¸ßµÈÕ½¸èÊ±ÖÕÖ¹ÕýÔÚ³ªµÄÐÄÁéËÌ³ª¡¹ÓÉ M_C4CB.lua µÄ C4CBHLS£¨402£©´¦Àí£¬
-	// ²»ÔÙÓÃ c4cbaen1 ÕâÀà±äÁ¿±ê¼Ç£¨¾É×ö·¨Ã¿³ªÒ»´Î¶¼»á¹ÒÒ»ÌõÓÀ¾Ã 177 ÔÚ½ÇÉ«ÉíÉÏ£©¡£
+	////// é«˜ç­‰æˆ˜æ­Œ
+	// ã€Œæ‹¿åˆ°é«˜ç­‰æˆ˜æ­Œæ—¶ç»ˆæ­¢æ­£åœ¨å”±çš„å¿ƒçµé¢‚å”±ã€ç”± M_C4CB.lua çš„ C4CBHLSï¼ˆ402ï¼‰å¤„ç†ï¼Œ
+	// ä¸å†ç”¨ c4cbaen1 è¿™ç±»å˜é‡æ ‡è®°ï¼ˆæ—§åšæ³•æ¯å”±ä¸€æ¬¡éƒ½ä¼šæŒ‚ä¸€æ¡æ°¸ä¹… 177 åœ¨è§’è‰²èº«ä¸Šï¼‰ã€‚
 	COPY_EXISTING c4cbax0_.spl override
 		LPF ADD_SPELL_EFFECT INT_VAR opcode=402 target=2 timing=0 duration=0 STR_VAR resource=~C4CBHLS~ END
 		WRITE_ASCII 0x3a c4cbaxb (8)
@@ -24,7 +24,7 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 	COPY_EXISTING c4cbax0.spl override
 		LPF ALTER_SPELL_HEADER INT_VAR projectile=c4cb60ft END
 		
-	// ÃâÒßÐ§¹û
+	// å…ç–«æ•ˆæžœ
 	OUTER_SPRINT power_word @2001
 
 	COPY_EXISTING_REGEXP - GLOB ~.*\.spl~ override
@@ -55,7 +55,7 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 			LPF CLONE_EFFECT INT_VAR match_opcode=23 opcode=206 parameter1 = (RESOLVE_STR_REF (@2002)) STR_VAR resource insert=last END
 		END
 		
-	//ÖÎÁÆ
+	//æ²»ç–—
 	COPY_EXISTING c4cbab3.spl ~override/c4cbab4.spl~
 		LPF CREATE_HEADERS_AS_LEVEL INT_VAR level_increment=2 level_multiplier=2 END
 		LPF ALTER_HEADER_EFFECTS_AS_LEVEL INT_VAR parameter1=0 multi_parameter1=1 END
@@ -74,16 +74,16 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 			END
 		END
 		
-	// Ãô½ÝË¼Î¬
+	// æ•æ·æ€ç»´
 	OUTER_FOR (i=1;i<5;++i) BEGIN
 		COPY_EXISTING c4cbac1.spl ~override/c4cbac%i%.spl~
 			LPF ALTER_EFFECT INT_VAR parameter1=i END
 			LPF CLONE_EFFECT INT_VAR opcode=321 STR_VAR resource=~%DEST_RES%~ END
 	END
 		
-	//// ÓàÒôÈÆÁº
+	//// ä½™éŸ³ç»•æ¢
 	COPY_EXISTING c4cbax0_.spl ~override/c4cbay0_.spl~
-		// 251 µÄ resource ±ØÐëÏÔÊ½¸Ä³É±¾Ìå£¬·ñÔò¸´ÖÆ³öÀ´µÄ»¹ÊÇ¡¸»»³É c4cbax0¡¹
+		// 251 çš„ resource å¿…é¡»æ˜¾å¼æ”¹æˆæœ¬ä½“ï¼Œå¦åˆ™å¤åˆ¶å‡ºæ¥çš„è¿˜æ˜¯ã€Œæ¢æˆ c4cbax0ã€
 		LPF ALTER_EFFECT INT_VAR match_opcode=251 STR_VAR resource=~c4cbay0~ END
 		WRITE_ASCII 0x3a c4cbayb (8)
 		SAY NAME1 @2113
@@ -108,7 +108,7 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 			END
 		END
 		
-	//// ¸ÖÌúÒâÖ¾
+	//// é’¢é“æ„å¿—
 	COPY_EXISTING c4cbim.spl override
 		WRITE_ASCII 0x3a c4cbimb (8)
 		LPF ALTER_SPELL_HEADER STR_VAR icon=c4cbimb END
@@ -122,7 +122,7 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 		SAY NAME1 @2117
 		SAY UNIDENTIFIED_DESC @2118
 
-	//// Ó½ÊÄÖ®ÏÒ
+	//// å’èª“ä¹‹å¼¦
 	COPY_EXISTING c4cbmh.spl override
 		WRITE_ASCII 0x3a c4cbmhb (8)
 		LPF ALTER_SPELL_HEADER STR_VAR icon=c4cbmhb END
@@ -137,14 +137,14 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 		SAY NAME2 @2119
 		SAY DESC @2121
 		
-	//// ÅàÂÞ
+	//// åŸ¹ç½—
 	COPY_EXISTING c4cbgood.spl override
 		WRITE_ASCII 0x3a c4cbalgb (8)
 		LPF ALTER_SPELL_HEADER STR_VAR icon=c4cbalgb END
 		SAY NAME1 @2122
 		SAY UNIDENTIFIED_DESC @2123
 
-	//// ·¨À¼¶÷
+	//// æ³•å…°æ©
 	COPY_EXISTING c4cbneut.spl override
 		WRITE_ASCII 0x3a c4cbalnb (8)
 		LPF ALTER_SPELL_HEADER STR_VAR icon=c4cbalnb END
@@ -154,7 +154,7 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 		SAY NAME1 @2124
 		SAY UNIDENTIFIED_DESC @2125
 
-	//// ¶òÈðË¹Å¬	
+	//// åŽ„ç‘žæ–¯åŠª	
 	COPY_EXISTING c4cbevil.spl override
 		WRITE_ASCII 0x3a c4cbaleb (8)
 		LPF ALTER_SPELL_HEADER STR_VAR icon=c4cbaleb END
@@ -164,15 +164,15 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 		SAY NAME1 @2126
 		SAY UNIDENTIFIED_DESC @2127
 
-	//// ÐÄÁéËÌ³ª
-	// ·ÀÌæ»»·¨Êõ
+	//// å¿ƒçµé¢‚å”±
+	// é˜²æ›¿æ¢æ³•æœ¯
 	LAF CREATE_EMPTY_SPELL STR_VAR name=~c4cbs000~ END
 
 	ACTION_FOR_EACH isHLA IN x y BEGIN
 			
 		ACTION_FOR_EACH type IN a b c BEGIN
 		
-			// ·ÀÌæ»»
+			// é˜²æ›¿æ¢
 			COPY_EXISTING c4cbs000.spl override
 				LPF ADD_SPELL_EFFECT INT_VAR opcode=206 target=1 duration=60 parameter1= RESOLVE_STR_REF (@3003) STR_VAR resource=~c4cbs%type%%isHLA%_~ END
 			
@@ -184,9 +184,9 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 			OUTER_SET end_strref=name_strref+3	
 			OUTER_SET hla_desc_strref=name_strref+4
 			
-			// µµÎ»±ê¼Ç£ºµÍ¼¶°æÑ¡ÔñÆ÷ÓÉ CLAB µÄ GA_C4CBS?X_ Ö±½Ó·¢·Å£»
-			// ÒÑÉý¼¶µ½ HLA °æÊ±ÓÉÏÂÃæµÄ 402 °Ñ SpecialSong_? ¼Ç³É 2£¬ÆäÓàÇé¿ö°´µÍ¼¶°æ´¦Àí¡£
-			// ¸ß½×±í¼¼ÄÜ
+			// æ¡£ä½æ ‡è®°ï¼šä½Žçº§ç‰ˆé€‰æ‹©å™¨ç”± CLAB çš„ GA_C4CBS?X_ ç›´æŽ¥å‘æ”¾ï¼›
+			// å·²å‡çº§åˆ° HLA ç‰ˆæ—¶ç”±ä¸‹é¢çš„ 402 æŠŠ SpecialSong_? è®°æˆ 2ï¼Œå…¶ä½™æƒ…å†µæŒ‰ä½Žçº§ç‰ˆå¤„ç†ã€‚
+			// é«˜é˜¶è¡¨æŠ€èƒ½
 			ACTION_IF ~%isHLA%~ STR_EQ y BEGIN
 				COPY ~%mod_root%/spl/base/c4cbs0.spl~ ~override/c4cbs%type%y.spl~
 					WRITE_ASCIIE 0x3a ~c4cbs%type%%isHLA%b~
@@ -198,38 +198,38 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 					WRITE_LONG 0x50 RESOLVE_STR_REF ((AT hla_desc_strref))
 			END
 			
-			// Ë¢ÐÂ
+			// åˆ·æ–°
 			LAF CREATE_EMPTY_SPELL STR_VAR name=~c4cbs%type%%isHLA%R~ END
 			COPY_EXISTING ~c4cbs%type%%isHLA%R.spl~ override
 				LPF ADD_SPELL_EFFECT INT_VAR opcode=172 target=2 timing=9 parameter2=2 STR_VAR resource=~c4cbs%type%%isHLA%_.spl~ END
 				LPF ADD_SPELL_EFFECT INT_VAR opcode=171 target=2 timing=9 parameter2=2 STR_VAR resource=~c4cbs%type%%isHLA%_.spl~ END
 
-			// ÇÐ»»£¨Special ±ê¼ÇÓÉ M_C4CB.lua µÄ C4CBSPE / C4CBWEA Ö±½ÓÐ´¾Ö²¿±äÁ¿£©
+			// åˆ‡æ¢ï¼ˆSpecial æ ‡è®°ç”± M_C4CB.lua çš„ C4CBSPE / C4CBWEA ç›´æŽ¥å†™å±€éƒ¨å˜é‡ï¼‰
 			
 			COPY ~%mod_root%/spl/base/c4cbs00_.spl~ ~override/c4cbs%type%%isHLA%_.spl~
 				WRITE_LONG 8 RESOLVE_STR_REF ((AT name_strref))
 				WRITE_LONG 0x50 RESOLVE_STR_REF ((AT desc_strref))
 				WRITE_ASCIIE 0x3a ~c4cbs%type%%isHLA%b~
 				LPF ALTER_SPELL_HEADER STR_VAR icon=~c4cbs%type%%isHLA%b~ END
-				// ·ÀÖÐÍ¾ÇÐ»»
+				// é˜²ä¸­é€”åˆ‡æ¢
 				LPF CLONE_EFFECT INT_VAR match_opcode=251 opcode=146 timing=1 STR_VAR resource=c4cbs000 insert=last END
-				// ±ê¼Ç"ÕýÔÚ³ªÐÄÁéËÌ³ª"£¨½»¸ø Lua Ð´¾Ö²¿±äÁ¿£¬²»ÔÙ¹ÒÓÀ¾Ã 177£©
+				// æ ‡è®°"æ­£åœ¨å”±å¿ƒçµé¢‚å”±"ï¼ˆäº¤ç»™ Lua å†™å±€éƒ¨å˜é‡ï¼Œä¸å†æŒ‚æ°¸ä¹… 177ï¼‰
 				LPF ADD_SPELL_EFFECT INT_VAR opcode=402 target=2 timing=0 duration=0 STR_VAR resource=~C4CBSPE~ END
 				LPF CLONE_EFFECT INT_VAR match_opcode=251 opcode=146 timing=4 parameter2=2 STR_VAR resource=~c4cbwekx~ END
 				LPF CLONE_EFFECT INT_VAR match_opcode=251 opcode=146 timing=4 parameter2=2 STR_VAR resource=~c4cbweky~ END
-				// ÒÆ³ýºÍÃâÒßÃô½ÝË¼Î¬Ð§¹û
+				// ç§»é™¤å’Œå…ç–«æ•æ·æ€ç»´æ•ˆæžœ
 				PATCH_FOR_EACH mind IN 1 2 3 4 4y BEGIN
 					LPF CLONE_EFFECT INT_VAR match_opcode=251 opcode=321 STR_VAR resource=~c4cbac%mind%~ END
 					LPF CLONE_EFFECT INT_VAR match_opcode=251 opcode=206 STR_VAR resource=~c4cbac%mind%~ END
 				END
-				//ÉèÖÃ¸èÇúºÍÎÄ×Ö
+				//è®¾ç½®æ­Œæ›²å’Œæ–‡å­—
 				LPF ALTER_EFFECT INT_VAR match_opcode=251 STR_VAR resource=~c4cbs%type%%isHLA%0~ END
 				LPF ALTER_EFFECT INT_VAR match_opcode=290 parameter1=RESOLVE_STR_REF ((AT tag_strref)) END
 				LPF CLONE_EFFECT INT_VAR match_opcode=251 opcode=139 timing=4 parameter1=RESOLVE_STR_REF ((AT end_strref)) END
 				
 		END
 
-		// ±Ó»¤
+		// åº‡æŠ¤
 		COPY ~%mod_root%/spl/base/c4cbsa.spl~ ~override/c4cbsa%isHLA%0.spl~
 			acsave = (~%isHLA%~ STR_EQ x) ? 2 : 6
 			resist = (~%isHLA%~ STR_EQ x) ? 3 : 15
@@ -244,7 +244,7 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 				LPF ALTER_HEADER_EFFECTS_AS_LEVEL INT_VAR match_opcode parameter1=resist multi_parameter1=resist_plus END
 			END
 
-		// ¹ÄÎè
+		// é¼“èˆž
 		COPY ~%mod_root%/spl/base/c4cbsb.spl~ ~override/c4cbsb%isHLA%0.spl~
 			parameter1 = (~%isHLA%~ STR_EQ x) ? 2 : 4
 			max_level = (~%isHLA%~ STR_EQ x) ? 24 : 40
@@ -254,19 +254,19 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 				LPF ALTER_HEADER_EFFECTS_AS_LEVEL INT_VAR match_opcode parameter1 multi_parameter1=1 END
 			END
 
-		// ÆôµÏ
+		// å¯è¿ª
 		COPY ~%mod_root%/spl/base/c4cbsc.spl~ ~override/c4cbsc%isHLA%0.spl~
 			max_level = (~%isHLA%~ STR_EQ x) ? 24 : 40
 			level_increment = (~%isHLA%~ STR_EQ x) ? 24 : 32
-			//ÌáÉýµÈ¼¶#96´æÔÚbug, Ê¹ÓÃÌáÉý³¬¶ÉµÈ¼¶#323ÔÝ´ú, °ÂÊõºÍÉñÊõµÈ¼¶µ±Ç°°üº¬ËùÓÐ¶ÔÓ¦Ê©·¨Õß
+			//æå‡ç­‰çº§#96å­˜åœ¨bug, ä½¿ç”¨æå‡è¶…æ¸¡ç­‰çº§#323æš‚ä»£, å¥¥æœ¯å’Œç¥žæœ¯ç­‰çº§å½“å‰åŒ…å«æ‰€æœ‰å¯¹åº”æ–½æ³•è€…
 			// LPF CLONE_EFFECT INT_VAR match_opcode=142 opcode=96 parameter2=0 STR_VAR insert=last END
 			LPF CLONE_EFFECT INT_VAR match_opcode=142 opcode=323 parameter2=0 STR_VAR insert=last END
-			//°ÂÊõµÈ¼¶
+			//å¥¥æœ¯ç­‰çº§
 			// PATCH_FOR_EACH parameter1 IN 7 10 14 17 BEGIN
 			PATCH_FOR_EACH parameter1 IN 1 5 7 10 13 14 17 19 BEGIN
 				LPF CLONE_EFFECT INT_VAR match_opcode=142 opcode=326 timing=1 duration=0 parameter1 parameter2=105 STR_VAR resource=arc insert=last END
 			END
-			//ÉñÊõµÈ¼¶
+			//ç¥žæœ¯ç­‰çº§
 			// PATCH_FOR_EACH parameter1 IN 8 16 17 BEGIN
 			PATCH_FOR_EACH parameter1 IN 3 6 8 11 12 14 15 16 17 18 21 BEGIN
 				LPF CLONE_EFFECT INT_VAR match_opcode=142 opcode=326 timing=1 duration=0 parameter1 parameter2=105 STR_VAR resource=div insert=last END
@@ -292,15 +292,15 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 			END
 		END
 
-		// Õ½¸èµ÷Õû
+		// æˆ˜æ­Œè°ƒæ•´
 		COPY_EXISTING_REGEXP GLOB ~c4cbs[a-c]%isHLA%0.spl~ override
-			// ·Àµþ¼Ó
+			// é˜²å åŠ 
 			LPF CLONE_EFFECT INT_VAR match_opcode=142 opcode=321 parameter2=0 STR_VAR resource=~%DEST_RES%~ insert=first END
-			// ³ÖÐøÊ±¼ä, Í¶Éä
+			// æŒç»­æ—¶é—´, æŠ•å°„
 			SET duration= (~%isHLA%~ STR_EQ x) ? 100 : 200
 			LPF ALTER_EFFECT INT_VAR match_duration=100 duration END
 			LPF ALTER_SPELL_HEADER INT_VAR projectile=c4cb60ft END
-			// ¸½´ø»ù´¡Õ½¸èÐ§¹û
+			// é™„å¸¦åŸºç¡€æˆ˜æ­Œæ•ˆæžœ
 			header=1
 			GET_OFFSET_ARRAY header SPL_V10_HEADERS
 			PHP_EACH header AS int => index BEGIN
@@ -346,8 +346,8 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 
 	END
 			
-	//// Æ£ÀÍ×´Ì¬
-	// Weak ±ê¼ÇÓÉ M_C4CB.lua µÄ C4CBWEA / C4CBFAT Ö±½ÓÐ´¾Ö²¿±äÁ¿
+	//// ç–²åŠ³çŠ¶æ€
+	// Weak æ ‡è®°ç”± M_C4CB.lua çš„ C4CBWEA / C4CBFAT ç›´æŽ¥å†™å±€éƒ¨å˜é‡
 
 	COPY_EXISTING c4cbwekx.spl override c4cbweky.spl override
 		LPF CLONE_EFFECT INT_VAR match_opcode=142 opcode=321 STR_VAR resource=~c4cbs000~ END
@@ -368,16 +368,16 @@ DEFINE_ACTION_FUNCTION skills BEGIN
 		LPF CLONE_EFFECT INT_VAR match_opcode=142 opcode=146 timing=4 parameter2=2 STR_VAR resource=~c4cbwek0~ insert=last END
 		LPF CLONE_EFFECT INT_VAR match_opcode=142 opcode=206 parameter2=0 STR_VAR resource=~%SOURCE_RES%~ insert=last END
 		
-	// ÐÝÏ¢ºóÒÆ³ýÆ£ÀÍ
+	// ä¼‘æ¯åŽç§»é™¤ç–²åŠ³
 	LAF CREATE_EMPTY_SPELL STR_VAR name=c4cbwek0 END
 	COPY_EXISTING c4cbwek0.spl override
 		LPF ADD_SPELL_EFFECT INT_VAR opcode=321 target=2 STR_VAR resource=c4cbwek0 END
 		LPF ADD_SPELL_EFFECT INT_VAR opcode=321 target=2 STR_VAR resource=c4cbwekx END
 		LPF ADD_SPELL_EFFECT INT_VAR opcode=321 target=2 STR_VAR resource=c4cbweky END
 		LPF ADD_SPELL_EFFECT INT_VAR opcode=321 target=2 STR_VAR resource=c4cbs000 END
-		// ¸è³ªµ½Ò»°ë¾ÍÐÝÏ¢Ê±£¬Ñ¡ÔñÆ÷¹Ò×ÅµÄÑÓ³ÙÆ£ÀÍ£¨146 timing=4 -> wekx/weky£©»¹ÔÚÅÅ¶Ó£¬
-		// ÐÑÀ´²Å·¢×÷¡£ÕâÀï°´¡¸Ê©·ÅËüµÄÑ¡ÔñÆ÷·¨ÊõÃû¡¹ÔÙÇåÒ»±é£¬ÓëÉÏÃæ°´×ÊÔ´ÃûÇåµÄÄÇ¼¸Ìõ
-		// Ò»Æð¸²¸Ç 321 µÄÁ½ÖÖ¶Á·¨£¨°´ EFF µÄ resource ×Ö¶Î / °´Ê©·ÅÀ´Ô´·¨Êõ£©¡£
+		// æ­Œå”±åˆ°ä¸€åŠå°±ä¼‘æ¯æ—¶ï¼Œé€‰æ‹©å™¨æŒ‚ç€çš„å»¶è¿Ÿç–²åŠ³ï¼ˆ146 timing=4 -> wekx/wekyï¼‰è¿˜åœ¨æŽ’é˜Ÿï¼Œ
+		// é†’æ¥æ‰å‘ä½œã€‚è¿™é‡ŒæŒ‰ã€Œæ–½æ”¾å®ƒçš„é€‰æ‹©å™¨æ³•æœ¯åã€å†æ¸…ä¸€éï¼Œä¸Žä¸Šé¢æŒ‰èµ„æºåæ¸…çš„é‚£å‡ æ¡
+		// ä¸€èµ·è¦†ç›– 321 çš„ä¸¤ç§è¯»æ³•ï¼ˆæŒ‰ EFF çš„ resource å­—æ®µ / æŒ‰æ–½æ”¾æ¥æºæ³•æœ¯ï¼‰ã€‚
 		PATCH_FOR_EACH special_song IN
 			c4cbsax_ c4cbsbx_ c4cbscx_
 			c4cbsay_ c4cbsby_ c4cbscy_

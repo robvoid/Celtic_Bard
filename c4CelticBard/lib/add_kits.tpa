@@ -25,9 +25,9 @@ DEFINE_ACTION_FUNCTION add_kits BEGIN
 	/* KITTABLE.2DA */
 		~K_B_E	K_B_G	K_B_H	K_B_HE~
 	/* KITLIST.2DA */
-		// UNUSABLE ���ܳ������ְҵͬʱ��ѧ��λ������ͬר�ҷ�ʦ kit �ĵж�ѧ�ɣ���
-		// 0x40 �ı䡢0x80 Ԥ�ԡ�0x100 �䷨��0x200 ���ܡ�0x400 ���顢0x800 ��ħ��0x1000 ������0x2000 ������
-		// 0x780 = �� Ԥ��/�䷨/����/���飻���� ����/��ħ/����/�ı�/��ѧ�ɡ�
+		// UNUSABLE 对能抄卷轴的职业同时是学派位（编码同专家法师 kit 的敌对学派）：
+		// 0x40 改变、0x80 预言、0x100 咒法、0x200 塑能、0x400 死灵、0x800 附魔、0x1000 幻术、0x2000 防护。
+		// 0x780 = 禁 预言/咒法/塑能/死灵；允许 防护/附魔/幻术/改变/无学派。
 		~0x00000780 5~
 	/* LUABBR.2DA */
 		~c4cb~
@@ -46,12 +46,12 @@ DEFINE_ACTION_FUNCTION add_kits BEGIN
 			thiefscl = ~0 0 0 0 0 0 0 0~
 	END
 		
-	//// �汾���
+	//// 版本标记
 	LAF CREATE_EFFECT INT_VAR opcode=187 timing=1 parameter1=c4CelticBardVer STR_VAR name=c4cbVer variable=c4CelticBardVer END
 	COPY_EXISTING c4cb00.spl override
 		LPF CLONE_EFFECT INT_VAR match_opcode=144 opcode=177 timing=9 parameter2=2 STR_VAR resource=c4cbVer END
 			
-	//// �����󵼡�ͶӰ������
+	//// 禁用误导、投影、拟像
 	ACTION_FOR_EACH identifier IN WIZARD_MISLEAD WIZARD_PROJECT_IMAGE WIZARD_SIMULACRUM BEGIN
 		LAF find_spell_file STR_VAR identifier RET spell_file END
 		COPY_EXISTING - ~%spell_file%.spl~ override
@@ -64,7 +64,7 @@ DEFINE_ACTION_FUNCTION add_kits BEGIN
 			LPF CLONE_EFFECT INT_VAR match_opcode=144 opcode=206 parameter1= RESOLVE_STR_REF (~%name%~) parameter2=0 STR_VAR resource=~%spell_file%~ END
 	END
 
-	//// ������Ӫ������ luc4cb.2da �� ALIGNMENT_RESTRICT �У����水 align.ids ���ˣ���
-	//// �������� c4cbali1..3 ��Ƿ�����Ҳ������Ҫ�۲����� / ÿ�� Alignment ��顣
+	//// 天生阵营：交给 luc4cb.2da 的 ALIGNMENT_RESTRICT 列（引擎按 align.ids 过滤），
+	//// 不再生成 c4cbali1..3 标记法术，也不再需要观察者鸟 / 每秒 Alignment 检查。
 
 END
